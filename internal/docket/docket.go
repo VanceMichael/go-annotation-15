@@ -99,6 +99,7 @@ func (r *Runner) Run(ctx context.Context, items []Item) (Result, error) {
 			mu.Unlock()
 		}(it)
 	}
+	wg.Wait()
 
 	mu.Lock()
 	res.Outcomes = append(res.Outcomes, collected...)
